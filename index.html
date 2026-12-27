@@ -1138,5 +1138,19 @@
         renderFlashcards();
         renderStats();
     </script>
+    <button onclick="document.getElementById('hesabimPencere').style.display='flex'" style="position:fixed;right:20px;bottom:20px;padding:10px 16px;border-radius:10px;border:1px solid #ccc;background:#fff;cursor:pointer;font-weight:bold;z-index:999;">
+  👤 Hesabım
+</button>
+
+<div id="hesabimPencere" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;z-index:1000;">
+  <div style="background:#fff;padding:20px;border-radius:12px;max-width:360px;width:90%;text-align:center;">
+    <h3 style="margin-top:0;">Hesabım</h3>
+    <p>Kartify — Çalışma Alanı Özeti</p>
+    <p><strong>Oluşturulan not:</strong> 0 | <strong>Kart:</strong> 0</p>
+    <button onclick="document.getElementById('hesabimPencere').style.display='none'" style="padding:8px 16px;border-radius:8px;border:none;background:#222;color:#fff;cursor:pointer;">
+      Kapat
+    </button>
+  </div>
+</div>
 </body>
 </html>
