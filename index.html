@@ -1137,8 +1137,54 @@
         renderSavedRecords();
         renderFlashcards();
         renderStats();
+        const ARKADAS_KEY = "kartifyArkadaslar";
+function arkadaslariAl() {
+    try { return JSON.parse(localStorage.getItem(ARKADAS_KEY)) || []; } catch (e) { return []; }
+}
+function arkadaslariKaydet(list) {
+    localStorage.setItem(ARKADAS_KEY, JSON.stringify(list));
+}
+function arkadaslariCiz() {
+    const ul = document.getElementById("arkadasListesi");
+    if (!ul) return;
+    const list = arkadaslariAl();
+    ul.innerHTML = "";
+    if (!list.length) {
+        ul.innerHTML = "<li style='color:#71847e;font-size:0.92rem;'>Henüz arkadaş eklenmedi.</li>";
+        return;
+    }
+    list.forEach((ad, i) => {
+        const li = document.createElement("li");
+        li.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #d8e7e1;border-radius:10px;background:#f5faf8;";
+        const span = document.createElement("span");
+        span.textContent = ad;
+        const silBtn = document.createElement("button");
+        silBtn.type = "button";
+        silBtn.textContent = "Sil";
+        silBtn.style.cssText = "padding:6px 10px;border:0;border-radius:8px;background:#f8e9e7;color:#8b4038;font-weight:700;cursor:pointer;";
+        silBtn.onclick = () => {
+            const yeni = arkadaslariAl().filter((_, idx) => idx !== i);
+            arkadaslariKaydet(yeni);
+            arkadaslariCiz();
+        };
+        li.append(span, silBtn);
+        ul.appendChild(li);
+    });
+}
+function arkadasEkle() {
+    const input = document.getElementById("arkadasAdInput");
+    if (!input) return;
+    const ad = input.value.trim();
+    if (!ad) return;
+    const list = arkadaslariAl();
+    list.push(ad);
+    arkadaslariKaydet(list);
+    input.value = "";
+    arkadaslariCiz();
+}
+arkadaslariCiz();
     </script>
-    <button onclick="document.getElementById('hesabimPencere').style.display='flex'" style="position:fixed;right:20px;top:20px;padding:10px 16px;border-radius:10px;border:1px solid #ccc;background:#fff;cursor:pointer;font-weight:bold;z-index:999;">
+    <<button onclick="document.getElementById('hesabimPencere').style.display='flex'" style="position:fixed;right:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;border:none;background:#ffffff;color:#1f2937;font-size:15px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.08);cursor:pointer;z-index:999;">
   👤 Hesabım
 </button>
 
@@ -1152,5 +1198,19 @@
     </button>
   </div>
 </div>
+        </div>
+</div>
+
+<section id="arkadaslarBolumu" style="max-width:680px;width:calc(100% - 32px);margin:24px auto;background:#ffffff;padding:20px;border:1px solid #d8e7e1;border-radius:18px;">
+    <h2 style="margin:0 0 12px;color:#426d62;font-family:Georgia,serif;font-weight:normal;">Arkadaşlar</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <input type="text" id="arkadasAdInput" placeholder="Arkadaş adı" style="flex:1;min-width:160px;padding:10px 12px;border:1px solid #cbded6;border-radius:10px;">
+        <button type="button" onclick="arkadasEkle()" style="padding:10px 16px;border:0;border-radius:10px;background:#7eaa9d;color:#fff;font-weight:700;cursor:pointer;">Ekle</button>
+    </div>
+    <ul id="arkadasListesi" style="list-style:none;padding:0;margin:0;display:grid;gap:8px;"></ul>
+</section>
+
+</body>
+</html>
 </body>
 </html>
